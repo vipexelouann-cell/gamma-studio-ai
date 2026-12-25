@@ -1,0 +1,34 @@
+GAMMA STUDIO AI pour Mac
+
+Une application qui fait travailler Claude et Codex ensemble sur tes projets,
+avec TON abonnement (jamais d'API payante).
+
+
+INSTALLATION
+1. Fais glisser "Gamma Studio AI" sur "Applications".
+2. Ouvre Applications et double-clique sur Gamma Studio AI.
+3. La première fois, macOS dit qu'il ne peut pas vérifier l'application,
+   parce qu'elle n'a pas de signature Apple payante. Si elle vient bien de
+   https://github.com/vipexelouann-cell/gamma-studio-ai :
+   - clique sur OK (ou Terminé),
+   - ouvre Réglages Système > Confidentialité et sécurité,
+   - descends et clique sur "Ouvrir quand même".
+   Si ce bouton n'apparaît pas, ne désactive pas la protection de ton Mac :
+   préviens la personne qui t'a donné le lien.
+4. macOS peut demander l'accès au dossier Documents : accepte, c'est là que
+   Gamma range tes projets.
+5. Dans Intégrations, clique sur "Ouvrir un terminal" pour installer Claude
+   Code ou Codex, puis connecte-toi avec TON compte.
+
+
+BON À SAVOIR
+- Chacun utilise son propre compte. Ne partage jamais tes identifiants.
+- Tes projets, conversations et réglages restent sur ton Mac. Pour travailler,
+  tes demandes et les fichiers utiles sont envoyés à Claude ou à Codex.
+- Le bouton en haut à droite règle l'autonomie. Reste sur "Assisté" au début.
+- L'application se met à jour toute seule. Tu peux couper ça dans
+  Réglages > Mises à jour.
+
+DÉSINSTALLER
+Mets l'application à la corbeille. Pour effacer aussi tes données, supprime
+~/Library/Application Support/Gamma Studio AI

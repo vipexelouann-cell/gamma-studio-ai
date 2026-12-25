@@ -1,0 +1,41 @@
+name: Version Mac
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Version à fabriquer
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: macos-15, arch: arm64, nom: Mac-Apple }
+          - { runner: macos-15-intel, arch: x64, nom: Mac-Intel }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Récupérer la version signée
+        run: gh release download "$TAG" --dir entree --pattern 'gamma-app-*.pack' --pattern gamma-update.json
+      - name: Fabriquer
+        run: bash mac/assembler.sh ${{ matrix.arch }} ${{ matrix.nom }}
+      - name: Vérifier sur ce Mac
+        run: node mac/verifier.mjs
+      - name: Garder les captures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: captures-${{ matrix.arch }}
+          path: captures
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Ajouter à la version
+        run: gh release upload "$TAG" sortie/*.dmg --clobber
